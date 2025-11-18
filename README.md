@@ -1,61 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sales System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+##  Description / Overview
+The **Sales System** is a web-based application designed to manage and track sales transactions, products, and customer information efficiently.  
+It provides an organized dashboard for admins to monitor sales performance, update product inventory, and manage customer records through a clean and user-friendly interface.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+##  Objectives
+- To develop a simple and efficient sales management system.
+- To provide CRUD (Create, Read, Update, Delete) operations for customers and products.
+- To record and view all completed sales transactions.
+- To enhance user experience through a responsive and intuitive web design.
+- To apply PHP, Laravel, and database integration for real-world system development.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+##  Features / Functionality
+###  Customers Module
+- Add, view, edit, and delete customer information.
+- View total sales per customer.
 
-## Learning Laravel
+###  Sales Module
+- Create new sales transactions.
+- Display list of all sales with ID, customer name, date, total amount, and status.
+- View detailed sale information.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+###  Products Module
+- Manage products with fields like SKU, name, price, and stock.
+- Edit or delete existing products.
+- Update product availability status.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Authentication
+- Login system for admin users.
+- Default credentials provided for system access.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
+##  Installation Instructions
+1. **Clone or Download the Project**
+git clone https://github.com/Mh3lm4r/SalesSystem.git
 
-## Laravel Sponsors
+2. **Navigate to the Project Directory**
+cd sales-system
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. **Install Dependencies**
+composer install
+npm install
 
-### Premium Partners
+4. **Set Up Environment File**
+cp .env.example .env
+-Update your database credentials in the .env file.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+5.  **Run Database Migrations**
+php artisan migrate
+php artisan db:seed
 
-## Contributing
+6. **Start the Development Server**
+php artisan serve
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+7.  **Access the Application**
+Open your browser and go to:
+http://127.0.0.1:8000
 
-## Code of Conduct
+## Usage
+1.**Go to the Login Page and sign in using the default credentials:**
+-Email: admin@example.com
+-Password: password
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2.**Use the navigation bar to access:**
+-Sales – to view and manage all transactions
+-Products – to add or modify product details
+-Customers – to view customer information and sales history
 
-## Security Vulnerabilities
+3.**Click + New Sale, + New Product, or + New Customer to add new records.**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Code Snippet
+### Adding a New Product (Controller)
+public function store(Request $request)
+{
+    $request->validate([
+        'name' => 'required',
+        'sku' => 'required|unique:products',
+        'price' => 'required|numeric',
+        'stock' => 'required|integer',
+    ]);
 
-## License
+    Product::create([
+        'name' => $request->name,
+        'sku' => $request->sku,
+        'price' => $request->price,
+        'stock' => $request->stock,
+        'status' => 'Active',
+    ]);
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    return redirect()->route('products.index')->with('success', 'Product added successfully!');
+}
+
+### Displaying Sales Table (Blade Template)
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Date</th>
+      <th>Total Amount</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach($sales as $sale)
+    <tr>
+      <td>#{{ $sale->id }}</td>
+      <td>{{ $sale->customer->name }}</td>
+      <td>{{ $sale->created_at->format('M d, Y') }}</td>
+      <td>${{ number_format($sale->total_amount, 2) }}</td>
+      <td><span class="badge bg-success">Completed</span></td>
+      <td>
+        <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">
+          <i class="fa fa-eye"></i>
+        </a>
+      </td>
+    </tr>
+    @endforeach
+  </tbody>
+</table>
+
+### Login Function (Controller)
+public function login(Request $request)
+{
+    $credentials = $request->only('email', 'password');
+
+    if (Auth::attempt($credentials)) {
+        return redirect()->intended('/sales');
+    }
+
+    return back()->withErrors(['email' => 'Invalid credentials.']);
+}
+--- 
+
+## Contributors
+
+ - *Soriano, Mhelmar B.*
+
+ - Developed for DMMMSU System Integration and Architecture 2 (AY 2025-26).
+
+
